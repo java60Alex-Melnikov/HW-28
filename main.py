@@ -1,6 +1,6 @@
 from itertools import count, islice
 from sys import getsizeof
-from typing import Iterator, Iterable
+from typing import Iterator, Iterable, Callable
 
 def printIterable(iterable: Iterable[int]) : 
     for num in iterable:
@@ -13,6 +13,25 @@ class NumbersStream:
             yield(num) 
     def limit(self, lim: int)->Iterable[int] :
         return islice(self, lim)       
+
+class RandomNumbersStream:
+    def __init__(self, min: int = -10 ** 20, max: int = 10 ** 20):
+        self.min = min
+        self.max = max
+        self.predicate: Callable[[int], bool] = None
+        self.limit_value = None
+        self.distinct = False
+    
+    def setFilter(self, predicate):
+
+    def setLimit(self, limit: int):
+
+    def setDistinct(self):
+
+    def resetDistinct(self):
+
+    def __iter__(self) -> Iterator[int]:
+
 
 stream = NumbersStream(10) 
 stream1 = stream.limit(200)
