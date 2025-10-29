@@ -23,8 +23,10 @@ class RandomNumbersStream:
         self.distinct = False
     
     def setFilter(self, predicate):
+        self.predicate = predicate
 
     def setLimit(self, limit: int):
+        self.limit_value = limit
 
     def setDistinct(self):
 
