@@ -60,3 +60,35 @@ filteredGenerator = (n for n in stream2 if n % 2)
 for x in filteredGenerator:
     print(x)
 print(f"size of generator object is {getsizeof(filteredGenerator)}; sizeof list object is {getsizeof(filteredList)}") 
+
+if __name__ == "__main__":
+    print("\nEndless Random Numbers (break after 5):\n")
+    numbers = RandomNumbersStream(min=10, max=100)
+    count = 0
+    for num in numbers:
+        print(num)
+        count += 1
+        if count >= 5:
+            break
+    
+    print("\nEndless Even Random Numbers (break after 5):\n")
+    numbers2 = RandomNumbersStream(min=10, max=100)
+    numbers2.setFilter(lambda n: n % 2 == 0)
+    count = 0
+    for num in numbers2:
+        print(num)
+        count += 1
+        if count >= 5:
+            break
+
+    print("\nLimited even random numbers:\n")
+    numbers3 = RandomNumbersStream(min=10, max=100)
+    numbers3.setFilter(lambda n: n % 2 == 0)
+    numbers3.setLimit(10)
+    printIterable(numbers3)
+    
+    print("\nSport Lotto:\n")
+    numbers4 = RandomNumbersStream(min=1, max=50)
+    numbers4.setDistinct()
+    numbers4.setLimit(10)
+    printIterable(numbers4)
