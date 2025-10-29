@@ -1,3 +1,4 @@
+import random
 from itertools import count, islice
 from sys import getsizeof
 from typing import Iterator, Iterable, Callable
@@ -33,9 +34,23 @@ class RandomNumbersStream:
     
     def resetDistinct(self):
         self.distinct = False
-        
-    def __iter__(self) -> Iterator[int]:
 
+    def __iter__(self) -> Iterator[int]:
+        generated = set()
+        count = 0
+        
+        while self.limit_value is None or count < self.limit_value:
+            num = random.randint(self.min, self.max)
+            
+            if (self.distinct and num in generated) or (self.predicate and not self.predicate(num)):
+                continue
+            self.distinct and generated.add(num)
+            
+            yield num
+            count += 1
+            
+            if self.limit_value is None and count >= 1000: 
+                break
 
 stream = NumbersStream(10) 
 stream1 = stream.limit(200)
