@@ -29,9 +29,11 @@ class RandomNumbersStream:
         self.limit_value = limit
 
     def setDistinct(self):
-
+        self.distinct = True
+    
     def resetDistinct(self):
-
+        self.distinct = False
+        
     def __iter__(self) -> Iterator[int]:
 
 
